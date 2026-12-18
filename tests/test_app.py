@@ -25,7 +25,7 @@ from src.asset import Asset
 from src.client import get_client
 
 
-APP_MODULE = import_module("src.app")
+CONNECTIVITY_MODULE = import_module("src.actions.test_connectivity")
 FILE_MODULE = import_module("src.actions.file_reputation")
 IP_MODULE = import_module("src.actions.ip_reputation")
 TEST_VALUE = "test-key"
@@ -55,7 +55,7 @@ def mock_vendor(monkeypatch):
                     transport=httpx2.MockTransport(respond),
                 )
 
-        for module in (APP_MODULE, FILE_MODULE, IP_MODULE):
+        for module in (CONNECTIVITY_MODULE, FILE_MODULE, IP_MODULE):
             monkeypatch.setattr(module, "get_client", get_mock_client)
 
         return requests

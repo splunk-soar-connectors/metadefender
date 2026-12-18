@@ -13,24 +13,10 @@
 #
 #
 from soar_sdk.app import App
-from soar_sdk.logging import getLogger
 
-from .actions.file_reputation import (
-    FileReputationOutput,
-    FileReputationSummary,
-    file_reputation,
-    render_scan_details,
-)
-from .actions.ip_reputation import (
-    IpReputationOutput,
-    IpReputationSummary,
-    ip_reputation,
-)
+from .actions import register_actions
 from .asset import Asset
-from .client import get_client, get_json
 
-
-logger = getLogger()
 
 app = App(
     name="Metadefender",
@@ -44,39 +30,7 @@ app = App(
     fips_compliant=True,
     asset_cls=Asset,
 )
-
-
-@app.test_connectivity()
-def test_connectivity(asset: Asset) -> None:
-    """Validates the asset configuration for connectivity."""
-    logger.progress("Querying Metadefender...")
-    with get_client(asset.api_key) as client:
-        get_json(client, "ip", "8.8.8.8")
-    logger.info("Test Connectivity succeeded")
-
-
-app.action(
-    identifier="ip_reputation",
-    description="Gets information about an IP",
-    action_type="investigate",
-    read_only=True,
-    render_as="table",
-    output_class=IpReputationOutput,
-    summary_type=IpReputationSummary,
-)(ip_reputation)
-
-app.register_action(
-    file_reputation,
-    identifier="file_reputation",
-    description="Gets information about a hash",
-    verbose="If additional_info is checked, additional_details will be populated with available data.",
-    action_type="investigate",
-    read_only=True,
-    output_class=FileReputationOutput,
-    summary_type=FileReputationSummary,
-    view_handler=render_scan_details,
-    view_template="scan_details.html",
-)
+register_actions(app)
 
 
 if __name__ == "__main__":
