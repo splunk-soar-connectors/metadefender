@@ -45,7 +45,10 @@ class MetadefenderConnector(BaseConnector):
             return (phantom.APP_ERROR, f"Could not complete rest call. {e}")
 
         if r.status_code == 403:
-            return (phantom.APP_ERROR, "API call limit reached.  See Metadefender's Portal for more information")
+            return (
+                phantom.APP_ERROR,
+                "API call limit reached.  See Metadefender's Portal for more information",
+            )
 
         if 400 <= r.status_code:
             return (phantom.APP_ERROR, f"Response failed. {r.reason}")
@@ -72,7 +75,9 @@ class MetadefenderConnector(BaseConnector):
         ret_val, response = self._make_rest_call(endpoint, headers)
 
         if phantom.is_fail(ret_val):
-            return action_result.set_status(phantom.APP_ERROR, "Could not complete rest call", response)
+            return action_result.set_status(
+                phantom.APP_ERROR, "Could not complete rest call", response
+            )
 
         action_result.add_data(response)
 
@@ -94,7 +99,9 @@ class MetadefenderConnector(BaseConnector):
         ret_val, response = self._make_rest_call(endpoint, headers)
 
         if phantom.is_fail(ret_val):
-            return action_result.set_status(phantom.APP_ERROR, "Could not complete rest call", response)
+            return action_result.set_status(
+                phantom.APP_ERROR, "Could not complete rest call", response
+            )
 
         try:
             response["additional_details"] = additional_details = dict()
@@ -102,9 +109,13 @@ class MetadefenderConnector(BaseConnector):
             # if action parameter additional_info is checked and response has keys to fetch additional data
             if additional_info and additional_info_keys:
                 for key in additional_info_keys:
-                    info_endpoint = METADEFENDER_API_ADDITIONAL_INFO.format(file=file, additional_info_key=key)
+                    info_endpoint = METADEFENDER_API_ADDITIONAL_INFO.format(
+                        file=file, additional_info_key=key
+                    )
                     ret_val, additional_info_response = self._make_rest_call(info_endpoint, headers)
-                    if phantom.is_fail(ret_val):  # Not throwing error for additional_data, just logging
+                    if phantom.is_fail(
+                        ret_val
+                    ):  # Not throwing error for additional_data, just logging
                         self.debug_print(f"Could not fetch additional_info for key {key}")
                     else:
                         additional_details[key] = additional_info_response
@@ -116,12 +127,16 @@ class MetadefenderConnector(BaseConnector):
         if progress_percentage is None:
             progress_percentage = scan_results.get("progress_percentage")
         if progress_percentage != 100:
-            return action_result.set_status(phantom.APP_ERROR, "MetaDefender file scan is not complete")
+            return action_result.set_status(
+                phantom.APP_ERROR, "MetaDefender file scan is not complete"
+            )
 
         action_result.add_data(response)
         scan_verdict = scan_results.get("scan_all_result_a")
         if not scan_verdict:
-            return action_result.set_status(phantom.APP_ERROR, "MetaDefender response did not include a file scan verdict")
+            return action_result.set_status(
+                phantom.APP_ERROR, "MetaDefender response did not include a file scan verdict"
+            )
 
         action_result.set_summary({"file_result": scan_verdict})
 
