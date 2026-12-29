@@ -50,7 +50,7 @@ class MetadefenderConnector(BaseConnector):
                 "API call limit reached.  See Metadefender's Portal for more information",
             )
 
-        if 400 <= r.status_code:
+        if r.status_code >= 400:
             return (phantom.APP_ERROR, f"Response failed. {r.reason}")
         try:
             resp_json = r.json()
