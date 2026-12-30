@@ -24,7 +24,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 # THIS Connector imports
-from metadefender_consts import *
+import metadefender_consts as consts
 
 
 class MetadefenderConnector(BaseConnector):
@@ -36,10 +36,10 @@ class MetadefenderConnector(BaseConnector):
         super().__init__()
 
     def _make_rest_call(self, endpoint, headers):
-        full_url = METADEFENDER_API_BASE_URL + endpoint
+        full_url = consts.METADEFENDER_API_BASE_URL + endpoint
 
         try:
-            r = requests.get(full_url, headers=headers, timeout=DEFAULT_TIMEOUT)
+            r = requests.get(full_url, headers=headers, timeout=consts.DEFAULT_TIMEOUT)
 
         except Exception as e:
             return (phantom.APP_ERROR, f"Could not complete rest call. {e}")
@@ -63,13 +63,13 @@ class MetadefenderConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(params))
         self.save_progress(f"In action handler for {self.get_action_identifier()}")
 
-        ip = params[METADEFENDER_JSON_IP]
+        ip = params[consts.METADEFENDER_JSON_IP]
 
-        endpoint = METADEFENDER_API_IP_REPUTATION.format(ip=ip)
+        endpoint = consts.METADEFENDER_API_IP_REPUTATION.format(ip=ip)
 
         config = self.get_config()
 
-        headers = {"apikey": config[METADEFENDER_CONFIG_API_KEY]}
+        headers = {"apikey": config[consts.METADEFENDER_CONFIG_API_KEY]}
         self.save_progress("Querying Metadefender...")
 
         ret_val, response = self._make_rest_call(endpoint, headers)
@@ -87,14 +87,14 @@ class MetadefenderConnector(BaseConnector):
     def _file_reputation(self, params):
         action_result = self.add_action_result(ActionResult(params))
 
-        file = params[METADEFENDER_JSON_HASH]
-        additional_info = params.get(METADEFENDER_JSON_ADDITIONAL_INFO, True)
+        file = params[consts.METADEFENDER_JSON_HASH]
+        additional_info = params.get(consts.METADEFENDER_JSON_ADDITIONAL_INFO, True)
 
         config = self.get_config()
 
-        headers = {"apikey": config[METADEFENDER_CONFIG_API_KEY]}
+        headers = {"apikey": config[consts.METADEFENDER_CONFIG_API_KEY]}
 
-        endpoint = METADEFENDER_API_FILE_REPUTATION.format(file=file)
+        endpoint = consts.METADEFENDER_API_FILE_REPUTATION.format(file=file)
 
         ret_val, response = self._make_rest_call(endpoint, headers)
 
@@ -109,7 +109,7 @@ class MetadefenderConnector(BaseConnector):
             # if action parameter additional_info is checked and response has keys to fetch additional data
             if additional_info and additional_info_keys:
                 for key in additional_info_keys:
-                    info_endpoint = METADEFENDER_API_ADDITIONAL_INFO.format(
+                    info_endpoint = consts.METADEFENDER_API_ADDITIONAL_INFO.format(
                         file=file, additional_info_key=key
                     )
                     ret_val, additional_info_response = self._make_rest_call(info_endpoint, headers)
@@ -144,7 +144,7 @@ class MetadefenderConnector(BaseConnector):
 
     def _test_connectivity(self):
         # set the endpoint
-        endpoint = METADEFENDER_API_IP_REPUTATION.format(ip="8.8.8.8")
+        endpoint = consts.METADEFENDER_API_IP_REPUTATION.format(ip="8.8.8.8")
 
         # Action result to represent the call
         action_result = ActionResult()
@@ -154,7 +154,7 @@ class MetadefenderConnector(BaseConnector):
 
         config = self.get_config()
 
-        headers = {"apikey": config[METADEFENDER_CONFIG_API_KEY]}
+        headers = {"apikey": config[consts.METADEFENDER_CONFIG_API_KEY]}
 
         ret_val, response = self._make_rest_call(endpoint, headers)
 
