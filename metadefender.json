@@ -11,12 +11,12 @@
     "product_version_regex": ".*",
     "logo": "logo_opswatmetadefender.svg",
     "logo_dark": "logo_opswatmetadefender_dark.svg",
-    "min_phantom_version": "5.1.0",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": true,
     "publisher": "Splunk",
     "package_name": "phantom_metadefender",
     "license": "Copyright (c) 2016-2026 Splunk Inc.",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "latest_tested_versions": [
         "API v4 2021-02-12"
     ],
@@ -3447,15 +3447,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": [
-            {
-                "module": "simplejson",
-                "input_file": "wheels/py39/simplejson-3.17.2-cp39-cp39-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_28_x86_64.whl",
-                "input_file_aarch64": "wheels/py39/simplejson-3.17.2-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
-            }
-        ]
-    },
     "pip313_dependencies": {
         "wheel": [
             {
