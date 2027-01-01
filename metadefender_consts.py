@@ -1,4 +1,4 @@
-# File: metadefender_consts.py
+# This source file is metadefender_consts.py.
 #
 # Copyright (c) 2016-2026 Splunk Inc.
 #

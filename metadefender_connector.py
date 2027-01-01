@@ -1,4 +1,4 @@
-# File: metadefender_connector.py
+# This source file is metadefender_connector.py.
 #
 # Copyright (c) 2016-2026 Splunk Inc.
 #
@@ -169,7 +169,6 @@ class MetadefenderConnector(BaseConnector):
             # Append the message to display
             self.append_to_message(response)
 
-            # return error
             return phantom.APP_ERROR
 
         # Set the status of the connector result
